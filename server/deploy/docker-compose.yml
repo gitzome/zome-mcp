@@ -1,0 +1,51 @@
+# Servidor MCP da Zome atras do Traefik (TLS). Variaveis em deploy/.env (copiar de .env.example; NUNCA fazer commit).
+# O Traefik e o ponto de entrada; o servidor nao publica portas no host.
+services:
+  zome-mcp:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: zome-mcp:latest
+    restart: unless-stopped
+    environment:
+      ZOME__ConnectionString: ${ZOME_CONNECTION_STRING:?defina ZOME_CONNECTION_STRING}
+      ZOME__SessionSecret: ${ZOME_SESSION_SECRET:?defina ZOME_SESSION_SECRET}
+      ZOME__Mcp__PublicBaseUrl: https://${MCP_HOST:?defina MCP_HOST}
+      # OAuth Broker: este servidor e o Authorization Server dos clientes (ChatGPT/Claude: DCR + CIMD + PKCE); o Entra so faz o login.
+      # UMA app registration Entra, UM redirect: https://${MCP_HOST}/oauth/callback (scripts/entra/criar_app_broker.ps1). Mutuamente exclusivo com ZOME__EntraId__*.
+      ZOME__Broker__Enabled: "true"
+      ZOME__Broker__ConnectionString: ${ZOME_BROKER_CONNECTION_STRING:?defina ZOME_BROKER_CONNECTION_STRING}
+      EntraBroker__TenantId: ${ENTRA_TENANT_ID:?defina ENTRA_TENANT_ID}
+      EntraBroker__ClientId: ${ENTRA_CLIENT_ID:?defina ENTRA_CLIENT_ID}
+      EntraBroker__ClientSecret: ${ENTRA_CLIENT_SECRET:?defina ENTRA_CLIENT_SECRET}
+      EntraBroker__AllowedEmailDomain: ${ALLOWED_EMAIL_DOMAIN:-zome.pt}
+      ZOME__KnownNetworks__0: ${TRAEFIK_NETWORK:-172.16.0.0/12}
+      ZOME__MaxRows: ${MAX_ROWS:-500}
+      # SPA de administracao (/admin): login PROPRIO (role mcp_admin), sem autenticacao por agora => so redes internas
+      ZOME__Admin__Enabled: ${ADMIN_ENABLED:-true}
+      ZOME__Admin__ConnectionString: ${ZOME_ADMIN_CONNECTION_STRING:?defina ZOME_ADMIN_CONNECTION_STRING}
+      ZOME__Admin__AllowedNetworks: ${ADMIN_ALLOWED_NETWORKS:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+      # SSO do /admin (app Entra "Zome MCP Admin", scripts/entra/criar_app_admin.ps1). Com SSO a restricao de rede deixa de se aplicar.
+      ZOME__Admin__RequireAuthentication: ${ADMIN_SSO:-true}
+      ZOME__Admin__PublicBaseUrl: ${ADMIN_PUBLIC_BASE_URL:-}
+      ZOME__Admin__TenantId: ${ZOME_ADMIN_TENANT_ID:-}
+      ZOME__Admin__ClientId: ${ZOME_ADMIN_CLIENT_ID:-}
+      ZOME__Admin__ClientSecret: ${ZOME_ADMIN_CLIENT_SECRET:-}
+      ZOME__Admin__Admins: ${ZOME_ADMIN_ADMINS:-}
+    networks: [traefik]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.zome-mcp.rule=Host(`${MCP_HOST}`)
+      - traefik.http.routers.zome-mcp.entrypoints=websecure
+      - traefik.http.routers.zome-mcp.tls=true
+      - traefik.http.routers.zome-mcp.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.services.zome-mcp.loadbalancer.server.port=8080
+
+networks:
+  traefik:
+    external: true   # rede ja usada pelo Traefik existente

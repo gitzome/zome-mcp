@@ -1,0 +1,15 @@
+# artefactos de entrega (contem segredos / binarios)
+dist/
+# dados pessoais e locais
+acessos_em_falta.csv
+.env
+**/.env
+*.local.sql
+*.local.json
+*.local.yml
+bin/
+obj/
+.vs/
+*.user
+*.tar
+*.zip

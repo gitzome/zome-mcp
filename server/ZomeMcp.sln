@@ -1,0 +1,54 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZomeMcp", "src\ZomeMcp\ZomeMcp.csproj", "{CAD7901E-89E5-4CF7-97BF-094C94174889}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZomeMcp.Tests", "tests\ZomeMcp.Tests\ZomeMcp.Tests.csproj", "{2C794BEC-B91E-427B-AF69-8C80D28595F5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Debug|x64.Build.0 = Debug|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Debug|x86.Build.0 = Debug|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Release|x64.ActiveCfg = Release|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Release|x64.Build.0 = Release|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Release|x86.ActiveCfg = Release|Any CPU
+		{CAD7901E-89E5-4CF7-97BF-094C94174889}.Release|x86.Build.0 = Release|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Debug|x64.Build.0 = Debug|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Debug|x86.Build.0 = Debug|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Release|x64.ActiveCfg = Release|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Release|x64.Build.0 = Release|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Release|x86.ActiveCfg = Release|Any CPU
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CAD7901E-89E5-4CF7-97BF-094C94174889} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{2C794BEC-B91E-427B-AF69-8C80D28595F5} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+EndGlobal

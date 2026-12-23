@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+.env
+deploy/.env
+appsettings.*.local.json
+
+*.local.sql
